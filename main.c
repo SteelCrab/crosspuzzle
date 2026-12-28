@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>  //srand
+#include <string.h>  //strcmp
 #include <time.h>	//time
 
 bool PuzCroWor1 = false, PuzCroWor2 = false, PuzCroWor3 = false;//1장
@@ -23,7 +24,7 @@ char Mood[4] = { ' ' };//4번째 단어장 빈공간
 char Shadow[6] = { ' ' };//5번째 단어장 빈공간
 char Honor[6] = { ' ' };//6번째 단어장 빈공간
 char Obtain[6] = { ' ' };//7번째 단어장 빈공간
-char Horror[5] = { ' ' };//8번째 단어장 빈공간
+char Horror[6] = { ' ' };//8번째 단어장 빈공간
 char Occur[5] = { ' ' };//9번째 단어장 빈공간
 char Require[7] = { ' ' };//10번째 단어장 빈공간
 //2장
@@ -49,13 +50,15 @@ void chapter2();
 
 void PuzDisplay2(char AppSym[8],char AllSym[5],char ProSym[8],char RetSym[6],
 char ImpSym[5],char ShySym[3],char EnvSym[4],char YouSym[5],char AloSym[5],
-char ArrSym[5],char NewSym[3]);
+char ArrSym[5],char NewSym[3],int Health);
 
 void Complete2(char AppSym[8],char AllSym[5],char ProSym[8],char RetSym[6],
 char ImpSym[5],char ShySym[3],char EnvSym[4],char YouSym[5],char AloSym[5],
-char ArrSym[5],char NewSym[3]);
+char ArrSym[5],char NewSym[3],int Health);
 
 int sel();	//단어 번호 선택
+int sel2();	//스테이지 2 단어 번호 선택
+void ReadNumber(int *num);	//번호 입력
 void line();//단어가 맞는지 비교
 void Died();//생명력이 0이하일 경우
 int WrongDamage();
@@ -229,6 +232,17 @@ void PuzCroWorPrintf() {//퍼즐 단어를 맞추면 빈 공간 대신 알파벳
 
 
 
+void ReadNumber(int *num) {	//숫자가 아니면 그 줄을 버리고 0으로 처리
+	int result = scanf("%d", num);
+	if (result == EOF) {	//입력이 끝나면 종료
+		exit(0);
+	}
+	if (result != 1) {
+		scanf("%*[^\n]");
+		*num = 0;
+	}
+}
+
 void main() {
 	PuzCroWorPrintf();
 	 PuzDisplay(Demand, Diet, Mood, Shadow, Horror, Obtain, Honor, Occur, Require, Health);
@@ -241,7 +255,7 @@ void main() {
 
 TIO1:	//고투 장소
 	printf("\n문제를 보실려면 번호를 눌러주세요.\n문제보기 :");//번호 선택
-	scanf("%d", &num1);
+	ReadNumber(&num1);
 	if (num1 == 1) {
 		sel();
 	}
@@ -271,7 +285,6 @@ TIO1:	//고투 장소
 	}
 	else {
 		printf("\n다시 입력해주세요.");
-		exit(0);
 		goto TIO1;//단어를 맞추거나 번호가 맞지않으면 고투주소로 이동
 		;
 	}
@@ -284,7 +297,7 @@ void chapter2(){
 	 Died();//생명력이 0이하일 경우 종료
 TIO2:	//고투 장소
 	printf("\n스테이지 2 \n문제를 보실려면 번호를 눌러주세요.\n문제보기 :");//번호 선택
-	scanf("%d", &num2);
+	ReadNumber(&num2);
    if (num2 == 1){
     sel2();
   }
@@ -320,7 +333,6 @@ TIO2:	//고투 장소
   }
 	else {
 		printf("\n다시 입력해주세요.");
-		exit(0);
 		goto TIO2;//단어를 맞추거나 번호가 맞지않으면 고투주소로 이동
 		;
 	}
@@ -780,7 +792,7 @@ char ArrSym[5],char NewSym[3],int Health){
   if(PuzCroWor28 == true){
     EnvSym[3] = 'Y';
   }
-  if(PuzCroWor9 == true){
+  if(PuzCroWor29 == true){
     YouSym[4] = 'G';
   }
   if(PuzCroWor31 == true){
